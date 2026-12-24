@@ -4,8 +4,8 @@ module Roadworker
       def matched_zone?(name)
         result = true
 
-        # XXX: normalization should be happen on DSL as much as possible, but patterns expect no trailing dot
-        # and to keep backward compatibility, removing then dot when checking patterns.
+        # XXX: normalization should happen on DSL as much as possible, but patterns expect no trailing dot
+        # and to keep backward compatibility, removing the dot when checking patterns.
         name_for_patterns = name.sub(/\.\z/, '')
 
         if @options.exclude_zone
