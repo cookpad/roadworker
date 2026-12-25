@@ -117,7 +117,7 @@ module Roadworker
         unexpected_vpcs = actual_vpcs - expected_vpcs
 
         if unexpected_vpcs.length.nonzero? and expected_vpcs.length.zero?
-          log(:warn, "Private zone requires one or more of VPCs", :yellow, expected_zone.name)
+          log(:warn, "Private zone requires one or more VPCs", :yellow, expected_zone.name)
         else
           unexpected_vpcs.each do |vpc|
             actual_zone.disassociate_vpc(vpc)
@@ -141,8 +141,8 @@ module Roadworker
         name, type, set_identifier = keys
         actual_record = actual.delete(keys)
 
-        # XXX: normalization should be happen on DSL as much as possible, but ignore_patterns expect no trailing dot
-        # and to keep backward compatibility, removing then dot when checking ignored_patterns.
+        # XXX: normalization should happen on DSL as much as possible, but ignore_patterns expect no trailing dot
+        # and to keep backward compatibility, removing the dot when checking ignored_patterns.
         name_for_ignore_patterns = name.sub(/\.\z/, '')
         if expected_zone.ignore_patterns.any? { |pattern| pattern === name_for_ignore_patterns }
           log(:warn, "Ignoring defined record in DSL, because it is ignored record", :yellow) do
@@ -161,8 +161,8 @@ module Roadworker
       end
 
       actual.each do |(name, _type, _set_identifier), record|
-        # XXX: normalization should be happen on DSL as much as possible, but ignore_patterns expect no trailing dot
-        # and to keep backward compatibility, removing then dot when checking ignored_patterns.
+        # XXX: normalization should happen on DSL as much as possible, but ignore_patterns expect no trailing dot
+        # and to keep backward compatibility, removing the dot when checking ignored_patterns.
         name = name.sub(/\.\z/, '')
         if expected_zone.ignore_patterns.any? { |pattern| pattern === name }
           next
